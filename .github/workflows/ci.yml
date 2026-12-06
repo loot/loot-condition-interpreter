@@ -121,7 +121,7 @@ jobs:
         shell: bash
         run: |
           host=$(rustc -vV | grep '^host:' | cut -d' ' -f2)
-          curl --proto '=https' --tlsv1.2 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
+          curl --proto '=https' --tlsv1.3 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
 
           if [[ "${{ runner.os }}" == "Windows" ]]
           then
@@ -141,7 +141,7 @@ jobs:
 
           fetch() {
             filename="${1##*/}"
-            curl -sSfLO "$1"
+            curl --proto '=https' --tlsv1.3 -sSfLO "$1"
             sha256sum -c <<< "$2 $filename"
             7z x "$filename"
           }
